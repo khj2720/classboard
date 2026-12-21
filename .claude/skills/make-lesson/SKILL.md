@@ -15,7 +15,7 @@ description: 정돈되지 않은 PPT·PDF·HWPX·캡처 그림을 전자칠판 �
    tools/.venv/bin/python tools/extract.py "<자료 경로>"
    ```
    결과: `lessons/work/<파일 이름>/manifest.json`, `pages/pNN.png`(미리보기), `media/S-K.*`(원본 그림).
-   `.venv`가 없으면 WORKFLOW.md의 「처음 준비」를 먼저 한다.
+   `.venv`가 없으면 README.md의 「처음 준비」를 먼저 한다.
 
 2. **읽기**: `manifest.json`을 읽고, `pages/`의 미리보기 그림을 **한 장씩 모두 눈으로 본다**(Read 도구로 PNG 열기).
    글이 없는 캡처 장은 그림 속 글·수식을 직접 읽어 옮긴다. 작은 글자가 안 보이면 `media/`의 원본 그림을 연다.
