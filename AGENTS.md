@@ -9,6 +9,8 @@
 | `engine/exploragram.js`, `engine/exploragram.css` | 엔진 원본(한 벌뿐, 파일 안 `/* ---- NN-이름 ---- */`로 모듈이 나뉜다). 수업 파일에 복사하지 않는다 — CDN 두 줄로 부른다 |
 | `engine/katex.*` | 칠판용·오프라인 빌드에 넣는 KaTeX(글꼴 포함) |
 | `guide/AUTHORING.md` | 수업 HTML 작성 규칙과 부품 목록 (**반드시 먼저 읽기**) |
+| `guide/example.html` | 장 3개짜리 완성 예시 수업 |
+| `guide/AI-KIT.md`, `skills/classboard-lesson.zip` | 웹 AI용 한 파일, Claude 웹용 스킬 — `tools/make_kit.py`로 만든다(직접 고치지 않음) |
 | `tools/` | extract.py(추출) · build.py(수업 합치기) · check.mjs(점검·스크린샷) · board.mjs(칠판용) · verify.mjs · test-editor.mjs · test-undo.mjs · test-toolbar.mjs · compose_api.py |
 | `lessons/원본/` | PPT·PDF·HWPX 원본 |
 | `lessons/src/` | 수업 원본 HTML(내용만, ~10KB) + `media/<수업>/` 그림 ← **AI가 쓰는 곳** |
@@ -33,4 +35,5 @@ Claude Code는 `/make-lesson <파일>` 스킬이 같은 순서를 따른다.
   엔진 코드는 오래된 칠판 브라우저를 위해 `?.`·`??`·`innerHTML =`을 쓰지 않는다.
   컴퓨터에서 열 때의 동작은 바뀌면 안 된다. 칠판(안드로이드) 전용 동작은 `LITE`로만 가른다.
 - 엔진을 고쳐 내보낼 때: `engine/exploragram.js`의 `VERSION`과 두 파일 첫 줄의 판 번호를 올리고 git 태그(`v2.x.y`)를 붙인다. CDN 주소는 `khj2720/classboard@2`(2.x 최신).
+- `guide/AUTHORING.md`·`guide/example.html`·`skills/classboard-lesson/SKILL.md`를 고치면 `python3 tools/make_kit.py`를 돌려 함께 올린다.
 - 이미 있는 `lessons/src/*.html`을 덮어쓰기 전에 사람에게 묻는다.

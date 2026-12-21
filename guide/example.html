@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ko" data-deck="example-exp-laws" data-mode="plain" data-toolbar="bottom" data-live="off" data-tool="pen">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>지수법칙 · 예시 수업</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/khj2720/classboard@2/engine/exploragram.css">
+<script defer src="https://cdn.jsdelivr.net/gh/khj2720/classboard@2/engine/exploragram.js"></script>
+<style>
+  :root, body { --accent: #1F3A6E; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px; align-items: start; }
+  .frame { border: 2px solid #B8C4DE; border-radius: 14px; padding: 10px 24px 4px; margin: 0 0 10px; }
+  .key { font-weight: 800; }
+  .center { text-align: center; }
+  /* 이 수업만 */
+  .laws p { margin-bottom: 6px; }
+  .pow { width: 100%; table-layout: fixed; }
+  .pow th, .pow td { text-align: center; height: 52px; }
+</style>
+</head>
+<body data-theme="ppt">
+
+<!-- 원본 1쪽: 개념 정리 (왼쪽 정리, 오른쪽 판서 공간) -->
+<section class="slide" id="p1" data-sec="1. 지수의 확장" data-title="0과 음의 정수 지수">
+  <h2>1 &nbsp;0과 음의 정수인 지수</h2>
+  <div class="cols">
+    <div>
+      <p><span class="key">$a \ne 0$이고 $n$이 양의 정수일 때,</span> 다음과 같이 정한다.</p>
+      <div class="frame laws">
+        <p>❶ $a^0 = 1$</p>
+        <p>❷ $a^{-n} = \dfrac{1}{a^n}$</p>
+      </div>
+      <p>예) <!-- 원본의 빈칸 답은 .blank로 숨긴다 --> $2^{-3} = \dfrac{1}{2^3} =$ <span class="blank">$\dfrac{1}{8}$</span></p>
+    </div>
+    <div>
+      <h3>왜 이렇게 정할까?</h3>
+      <div class="space" style="--h:380px"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 원본 2쪽: 예제 두 개 나란히 -->
+<section class="slide" id="p2" data-sec="1. 지수의 확장" data-title="예제 1, 2">
+  <div class="probs">
+    <div class="prob" data-n="예제 1">
+      <p style="padding-left:2.2em">$2^3 \times 2^{-5}$의 값은?</p>
+      <ol class="choices"><li>① $\dfrac{1}{8}$</li><li>② $\dfrac{1}{4}$</li><li>③ $\dfrac{1}{2}$</li><li>④ $2$</li><li>⑤ $4$</li></ol>
+      <div class="space" style="--h:260px"></div>
+    </div>
+    <div class="prob" data-n="예제 2">
+      <p style="padding-left:2.2em">$(3^{2})^{3} \div 3^{7}$을 간단히 하시오.</p>
+      <div class="space" style="--h:300px"></div>
+      <!-- 원본에 답이 있을 때만 이렇게 숨겨서 넣는다(누르면 보인다) -->
+      <div class="answer"><p class="step">$\dfrac{1}{3}$</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 원본 3쪽: 학생이 채우는 표 -->
+<section class="slide" id="p3" data-sec="2. 확인 문제" data-title="표 채우기" data-grow="off">
+  <h2>2 &nbsp;확인 문제</h2>
+  <p>빈칸에 알맞은 수를 쓰시오.</p>
+  <table class="pow">
+    <tr><th>$n$</th><th>$-2$</th><th>$-1$</th><th>$0$</th><th>$1$</th><th>$2$</th></tr>
+    <tr><th>$2^n$</th><td></td><td></td><td>$1$</td><td>$2$</td><td></td></tr>
+    <tr><th>$10^n$</th><td></td><td>$\dfrac{1}{10}$</td><td></td><td></td><td>$100$</td></tr>
+  </table>
+  <div class="space" style="--h:200px"></div>
+</section>
+
+</body>
+</html>

@@ -43,8 +43,13 @@ git -C lessons add -A && git -C lessons commit -m "지수 수업 손질" && git 
 - **저장소를 읽는 AI**(Claude Code, Codex 등): 이 저장소를 연 채로 「`lessons/원본/1.지수.pptx`로 수업 만들어」라고 한다.
   AI는 `AGENTS.md` → `guide/AUTHORING.md`를 읽고 추출 → 작성 → 빌드 → 점검 → 칠판용 순서로 만든다.
   Claude Code에서는 `/make-lesson lessons/원본/1.지수.pptx`.
-- **웹 채팅 AI**(ChatGPT, Claude.ai 웹 등): `guide/AUTHORING.md` 파일과 PPT(또는 PDF)를 함께 올리고 「이 규칙대로 수업 HTML을 만들어」라고 한다.
-  받은 HTML을 `lessons/src/`에 넣고 `build.py` → `board.mjs`를 돌린다. 그래프 그림은 따로 `lessons/src/media/<수업>/`에 넣는다.
+- **웹 채팅 AI**(ChatGPT, Gemini 등): `guide/AI-KIT.md` 한 파일(규칙 + 예시 + 할 일)과 자료를 함께 올리고
+  「AI-KIT 규칙대로 이 자료를 수업 HTML로 만들어 줘」라고 한다. 파일 대신 주소를 줘도 된다:
+  `https://raw.githubusercontent.com/khj2720/classboard/main/guide/AI-KIT.md`
+  캡처만 붙인 PPT는 PDF로 저장해서 주면 더 정확하다.
+  받은 HTML을 `lessons/src/`에 넣고 `build.py` → `board.mjs`를 돌린다. 그래프 그림은 `lessons/src/media/<수업>/`에 넣는다.
+- **Claude 웹·앱**(claude.ai): `skills/classboard-lesson.zip`을 Claude 설정의 스킬(Skills) 메뉴에서 한 번 올려 두면 자료만 올리고
+  「수업 HTML로 만들어」라고 하면 된다. 코드 실행이 켜져 있으면 PPT 속 그림도 꺼내 준다.
 - **Claude API 프로그램**(사람 손 없이 한 번에):
   ```bash
   ant auth login        # 또는 ANTHROPIC_API_KEY 설정
@@ -84,6 +89,7 @@ python3 -m venv .venv            # 안 되면: python3 -m venv --without-pip .ve
 | `node tools/board.mjs lessons/out/X.html` | → `X-칠판용.html` (툴바 「칠판용 저장」과 같은 결과) |
 | `node tools/verify.mjs lessons/out/X.html` | 엔진 회귀 검사(1280×720×1.5, 1920×1080×2, 안드로이드) |
 | `node tools/test-editor.mjs lessons/out/X.html` | 편집기 기능 검사 |
+| `python3 tools/make_kit.py` | `guide/AI-KIT.md`와 `skills/classboard-lesson.zip`을 다시 만듦(규칙·예시를 고친 뒤) |
 
 ## 엔진 고쳐 내보내기
 1. `engine/exploragram.js`·`.css`를 고친다. `exploragram.js`의 `VERSION`과 두 파일 첫 줄의 판 번호를 올린다.
