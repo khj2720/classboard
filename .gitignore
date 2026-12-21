@@ -1,0 +1,12 @@
+# 수업 자료는 비공개 저장소(classhtml-lessons)를 lessons/에 clone해서 따로 관리
+lessons/
+backup/
+work/
+template/
+tools/.venv/
+tools/node_modules/
+node_modules/
+__pycache__/
+*.Zone.Identifier
+.DS_Store
+Thumbs.db
